@@ -1,7 +1,7 @@
 import { buildView, compareContext, DEFAULT_VIEW, loadContext, loadData, prepareStory } from './data.js';
 import { drawComparison, drawMatrix, drawTrend, number, percent, signed } from './charts.js';
 
-// GenAI assistance: wire comparison years independently of the shared Events/Ages profile.
+// GenAI assistance: keep story findings in sync with the comparison years and shared profile.
 const element = id => document.getElementById(id);
 const from = element('from-year');
 const to = element('to-year');
@@ -33,7 +33,8 @@ function signedPercent(value) {
 }
 
 function describeChange(change) {
-  const verb = change.delta > 0 ? 'rose' : change.delta < 0 ? 'fell' : 'stayed the same';
+  if (change.delta === 0) return 'stayed at ' + number(change.before);
+  const verb = change.delta > 0 ? 'rose' : 'fell';
   const share = change.share === null ? '' : ' (' + signedPercent(change.share) + ')';
   return verb + ' from ' + number(change.before) + ' to ' + number(change.after) + share;
 }
@@ -53,16 +54,19 @@ function fillTable(id, rows) {
 function showProfile(id, rows, view, measure, tone, max) {
   const selected = rows.find(row => row.roadUser === view.roadUser);
   const units = measure === 'count' ? 'hospitalisations' : 'share within each road user';
-  setText(id + '-caption', view.detailYear + ' · ' + units);
+  setText(id + '-caption', view.roadUser + ' selected · ' + view.detailYear + ' profile · ' + units);
   const highest = selected.cells.reduce((a, b) => b.count > a.count ? b : a);
   const tied = selected.cells.filter(cell => cell.count === highest.count);
+  const categories = tied.map(cell => id === 'event' ? cell.key :
+    cell.key === 'Missing' ? 'Unknown age' : 'Ages ' + cell.label).join(', ');
+  const counts = number(highest.count) + ' of ' + number(selected.total);
+  const share = percent(highest.share);
+  const finding = measure === 'count'
+    ? counts + ' hospitalisations (' + share + ')'
+    : share + ' of hospitalisations (' + counts + ')';
   setText(id + '-insight', selected.total === 0
     ? view.roadUser + ' had zero recorded hospitalisations in ' + view.detailYear + '.'
-    : view.roadUser + ', ' + view.detailYear + '. ' + (tied.length === 1
-      ? highest.key === 'Missing' ? 'Unknown age' : highest.key
-      : tied.map(cell => cell.label).join(', ')) +
-      (tied.length === 1 ? ' accounted for ' : ' each accounted for ') + percent(highest.share) +
-      ' (' + number(highest.count) + ' of ' + number(selected.total) + ').');
+    : categories + (tied.length === 1 ? ' accounted for ' : ' each accounted for ') + finding + '.');
   drawMatrix(id, rows, {
     selected: view.roadUser, selectRoadUser, metric: measure, tone, max,
   });
@@ -79,6 +83,11 @@ function renderContext(view) {
   setText('context-years', 'Recorded hospitalisations in ' + view.from + ' and ' + view.to + '. These years follow Compare.');
   element('context-break').hidden = view.breaks.length === 0;
   setText('context-break', 'Read comparisons across the reporting breaks in ' + view.breaks.join(' and ') + ' with care.');
+  const residenceExamples = comparisons.jurisdictions.filter(row => ['Victoria', 'Queensland'].includes(row.label));
+  setText('jurisdictions-insight', residenceExamples.map(row =>
+    'Among residents of ' + row.label + ', the count ' + describeChange(row) + '.').join(' '));
+  const firstNations = comparisons.populations[0];
+  setText('populations-insight', 'For ' + firstNations.label + ', the count ' + describeChange(firstNations) + '.');
   for (const [id, rows] of Object.entries(comparisons)) {
     setText(id + '-from', view.from);
     setText(id + '-to', view.to);
@@ -108,6 +117,9 @@ function render() {
   metric.value = view.ageMetric;
 
   const selected = view.comparison.find(row => row.roadUser === view.roadUser);
+  setText('overview-years', view.from + ' and ' + view.to);
+  setText('overview-insight', 'From ' + view.from + ' to ' + view.to + ', recorded hospitalisations across Australia ' +
+    describeChange(view.national) + '.');
   setText('compare-insight', 'Between ' + view.from + ' and ' + view.to + ', the national total ' +
     describeChange(view.national) + '. For ' + view.roadUser + ', hospitalisations ' + describeChange(selected) + '.');
   setText('compare-caption', 'Hospitalisations by road user, ' + view.from + ' and ' + view.to);
@@ -139,7 +151,7 @@ try {
   const cyclist = initial.comparison.find(row => row.roadUser === DEFAULT_VIEW.roadUser);
   for (const [id, change] of [['national', initial.national], ['cyclist', cyclist]]) {
     setText('hero-' + id, signedPercent(change.share));
-    setText('hero-' + id + '-count', number(change.before) + ' → ' + number(change.after) + ' · 2019-2020');
+    setText('hero-' + id + '-count', number(change.before) + ' → ' + number(change.after));
   }
   [from, to, detail].forEach(select => fillOptions(select, story.years));
   fillOptions(group, story.roadUsers);

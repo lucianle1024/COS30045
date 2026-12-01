@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- AI assistance: present the data as four questions and give charts labelled controls and tables. -->
+<!-- AI assistance: build the guided story around the existing charts, labelled controls and data tables. -->
 <html lang="en">
   <head>
     <meta charset="utf-8" />
@@ -9,30 +9,37 @@
     <link rel="stylesheet" href="styles.css" />
   </head>
   <body>
-    <a class="skip-link" href="#compare">Skip to the comparison</a>
-    <header class="masthead wrap">
-      <a class="wordmark" href="#top">ROAD INJURY <span>/ AUSTRALIA</span></a>
-      <nav aria-label="Story chapters">
-        <a href="#overview">Overview</a>
-        <a href="#compare">Compare</a>
-        <a href="#events">Events</a>
-        <a href="#ages">Ages</a>
-        <a href="#context">Context</a>
-        <a href="#method">Method</a>
-      </nav>
+    <a class="skip-link" href="#top">Skip to the story</a>
+    <header class="site-header">
+      <div class="masthead wrap">
+        <a class="wordmark" href="#top">ROAD INJURY <span>/ AUSTRALIA</span></a>
+        <nav aria-label="Story chapters">
+          <a href="#overview">Overview</a>
+          <a href="#compare">Compare</a>
+          <a href="#events">Events</a>
+          <a href="#ages">Ages</a>
+          <a href="#context">Context</a>
+          <a href="#method">Method</a>
+        </nav>
+      </div>
     </header>
-    <main id="top" class="wrap">
+    <main id="top" class="wrap" tabindex="-1">
       <section class="hero" aria-labelledby="page-title">
         <div>
           <p class="eyebrow">Hospitalised road injuries in Australia, 2011-2021</p>
           <h1 id="page-title">Beyond the Total</h1>
-          <p class="standfirst">The national number fell from 2019 to 2020, while cyclist hospitalisations rose. Follow the differences between road users, then look at the recorded events and ages within each group.</p>
-          <a class="story-link" href="#compare">Compare road users <span aria-hidden="true">↓</span></a>
+          <p class="hero-question">What differences does the national total hide?</p>
+          <p class="standfirst">In 2020, Australia recorded fewer road-crash hospitalisations than in 2019. For pedal cyclists, the count went up. Follow that difference into the event and age profiles.</p>
+          <a class="story-link story-start" href="#overview">Explore the national trend <span aria-hidden="true">↓</span></a>
         </div>
-        <dl class="headline-numbers" aria-label="Hospitalisations in 2019 and 2020">
-          <div><dt>Australia</dt><dd><strong id="hero-national">…</strong><span id="hero-national-count"></span></dd></div>
-          <div><dt>Pedal cyclists</dt><dd><strong id="hero-cyclist">…</strong><span id="hero-cyclist-count"></span></dd></div>
-        </dl>
+        <div class="hero-evidence">
+          <p class="eyebrow" id="headline-period">Change from 2019 to 2020</p>
+          <dl class="headline-numbers" aria-labelledby="headline-period">
+            <div><dt>Australia</dt><dd><strong id="hero-national">…</strong><span id="hero-national-count"></span></dd></div>
+            <div><dt>Pedal cyclists</dt><dd><strong id="hero-cyclist">…</strong><span id="hero-cyclist-count"></span></dd></div>
+          </dl>
+          <p class="headline-unit">Recorded hospitalisations</p>
+        </div>
       </section>
 
       <div id="load-error" class="error" role="alert" hidden>
@@ -46,27 +53,29 @@
         <section class="chapter" id="overview" aria-labelledby="overview-title">
           <div class="chapter-heading">
             <p class="eyebrow">Overview</p>
-            <h2 id="overview-title">How did the national total change?</h2>
-            <p>Annual hospitalisations provide the national context. The highlighted years match the comparison below.</p>
+            <h2 id="overview-title">How did road-crash hospitalisations change across Australia?</h2>
+            <p>Find the highlighted points for <strong id="overview-years"></strong> on the national trend. Then see how individual road-user groups moved over those years.</p>
           </div>
           <figure class="chart-frame">
             <figcaption>Hospitalisations from road crashes, all road users</figcaption>
             <div id="trend-chart" class="chart-host"></div>
             <p class="chart-note">Victoria changed admission rules in 2012 and NSW in 2017. Gaps in the line mark these reporting breaks.</p>
           </figure>
+          <p class="story-insight" id="overview-insight"></p>
           <details class="data-disclosure">
             <summary>View annual counts</summary>
             <table id="trend-table"><caption>Australia, recorded hospitalisations</caption><thead><tr><th scope="col">Year</th><th scope="col">Hospitalisations</th></tr></thead><tbody></tbody></table>
           </details>
+          <a class="story-link story-next" href="#compare">See how road users changed <span aria-hidden="true">→</span></a>
         </section>
 
         <section class="chapter" id="compare" aria-labelledby="compare-title">
           <div class="chapter-heading">
             <p class="eyebrow">Compare</p>
-            <h2 id="compare-title">Which groups moved differently?</h2>
-            <p id="compare-insight"></p>
+            <h2 id="compare-title">Which road users moved differently from the national total?</h2>
+            <p>Read the two marks on each row using the same scale. Start with <strong>Pedal cyclist</strong> in 2019-2020, or select a different road user to follow into Events and Ages.</p>
           </div>
-          <div class="controls" aria-label="Comparison years">
+          <div class="controls control-strip" role="group" aria-label="Comparison years">
             <label for="from-year">Earlier year<select id="from-year"></select></label>
             <label for="to-year">Later year<select id="to-year"></select></label>
             <p id="reporting-break" class="comparison-warning" role="status" hidden></p>
@@ -78,8 +87,9 @@
               <li><i class="swatch diamond" aria-hidden="true"></i><span id="to-label"></span></li>
             </ul>
             <div id="comparison-chart" class="chart-host"></div>
-            <p class="chart-note">Select a road user to highlight the same group in Events and Ages. The right column shows the change in hospitalisations.</p>
+            <p class="chart-note">The right column shows the difference in hospitalisations between the two years.</p>
           </figure>
+          <p class="story-insight" id="compare-insight"></p>
           <details class="data-disclosure">
             <summary>View comparison counts and changes</summary>
             <div class="table-scroll">
@@ -90,22 +100,23 @@
               </table>
             </div>
           </details>
-        </section>
-
-        <section class="profile-controls" id="profile-controls" aria-label="Events and ages filters">
-          <div class="controls">
-            <label for="detail-year">Profile year<select id="detail-year"></select></label>
-            <label for="road-user">Road user<select id="road-user"></select></label>
-            <button id="reset" type="button">Reset view</button>
-          </div>
-          <p id="selection-status" role="status" aria-live="polite"></p>
+          <a class="story-link story-next" href="#events">Explore the selected group's events <span aria-hidden="true">→</span></a>
         </section>
 
         <section class="chapter" id="events" aria-labelledby="events-title">
           <div class="chapter-heading">
             <p class="eyebrow">Events</p>
-            <h2 id="events-title">Which counterparty was recorded?</h2>
-            <p id="event-insight"></p>
+            <h2 id="events-title">Which event categories were recorded most often for this road user?</h2>
+            <p>Read across the highlighted row to see how this group's hospitalisations are distributed across recorded counterparties and other event categories. The profile year is separate from the two years in Compare.</p>
+          </div>
+          <div class="control-strip profile-controls" id="profile-controls" role="group" aria-labelledby="profile-controls-title">
+            <p class="control-title" id="profile-controls-title">Shared profile for Events and Ages</p>
+            <div class="controls">
+              <label for="detail-year">Profile year<select id="detail-year"></select></label>
+              <label for="road-user">Road user<select id="road-user"></select></label>
+              <button id="reset" type="button">Reset view</button>
+            </div>
+            <p class="visually-hidden" id="selection-status" role="status"></p>
           </div>
           <figure class="chart-frame">
             <figcaption id="event-caption"></figcaption>
@@ -113,22 +124,26 @@
             <div class="matrix-scroll" role="region" aria-label="Counterparty matrix, scroll to see more columns" tabindex="0">
               <table id="event-matrix" class="matrix"><thead></thead><tbody></tbody></table>
             </div>
-            <p class="chart-note">Each row uses that road user's total hospitalisations as its denominator. The recorded counterparty gives context about the event. It does not establish fault.</p>
+            <p class="scroll-hint">Scroll across the matrix to see all categories.</p>
+            <p class="chart-note">Percentages use the total for each road user in the profile year. Counterparty is the category recorded for the event.</p>
           </figure>
+          <p class="story-insight" id="event-insight"></p>
           <details class="data-disclosure">
             <summary>View exact event counts for the selected group</summary>
             <table id="event-table"><caption></caption><thead><tr><th scope="col">Recorded counterparty</th><th scope="col">Hospitalisations</th><th scope="col">Share</th></tr></thead><tbody></tbody></table>
           </details>
+          <a class="story-link story-next" href="#ages">See the ages for the same group <span aria-hidden="true">→</span></a>
         </section>
 
         <section class="chapter" id="ages" aria-labelledby="ages-title">
           <div class="chapter-heading">
             <p class="eyebrow">Ages</p>
-            <h2 id="ages-title">How does age composition differ?</h2>
-            <p id="age-insight"></p>
+            <h2 id="ages-title">Which age groups account for the largest share of hospitalisations?</h2>
+            <p>Keep the road user and year from Events. Read across the highlighted row to find its largest age groups, or choose <strong>Hospitalisation count</strong> to read the exact counts.</p>
           </div>
-          <div class="controls">
+          <div class="controls control-strip">
             <label for="age-metric">Colour by<select id="age-metric"><option value="share">Share within road user</option><option value="count">Hospitalisation count</option></select></label>
+            <a class="control-link" href="#profile-controls">Change the shared profile</a>
           </div>
           <figure class="chart-frame">
             <figcaption id="age-caption"></figcaption>
@@ -136,39 +151,46 @@
             <div class="matrix-scroll" role="region" aria-label="Age heatmap, scroll to see more columns" tabindex="0">
               <table id="age-matrix" class="matrix"><thead></thead><tbody></tbody></table>
             </div>
+            <p class="scroll-hint">Scroll across the heatmap to see all age groups.</p>
             <p class="chart-note">Age bands have different widths. Counts include all recorded sex categories and keep Unknown age in the denominator.</p>
           </figure>
+          <p class="story-insight" id="age-insight"></p>
           <details class="data-disclosure">
             <summary>View exact age counts for the selected group</summary>
             <table id="age-table"><caption></caption><thead><tr><th scope="col">Age band</th><th scope="col">Hospitalisations</th><th scope="col">Share</th></tr></thead><tbody></tbody></table>
           </details>
+          <a class="story-link story-next" href="#context">Return to the comparison years <span aria-hidden="true">→</span></a>
         </section>
 
         <section class="chapter" id="context" aria-labelledby="context-title">
           <div class="chapter-heading">
             <p class="eyebrow">Context</p>
-            <h2 id="context-title">How did other groups change?</h2>
-            <p id="context-years" role="status">Loading the residence and First Nations tables…</p>
+            <h2 id="context-title">How did other groups change over the same comparison years?</h2>
+            <p>Return to the two years in Compare. Read the change by state or territory of residence, then by recorded First Nations status.</p>
           </div>
+          <p class="context-years" id="context-years" role="status">Loading the residence and First Nations tables…</p>
           <p id="context-break" class="comparison-warning" hidden></p>
           <div id="context-tables" class="context-grid" hidden>
-            <div>
+            <div class="context-table">
               <table id="jurisdictions">
                 <caption>State and territory of residence</caption>
                 <thead><tr><th scope="col">Jurisdiction</th><th scope="col" id="jurisdictions-from"></th><th scope="col" id="jurisdictions-to"></th><th scope="col">Change</th></tr></thead>
                 <tbody></tbody>
               </table>
+              <p class="context-insight" id="jurisdictions-insight"></p>
               <p class="chart-note">The Australia total also includes other or unrecorded residence.</p>
             </div>
-            <div>
+            <div class="context-table">
               <table id="populations">
                 <caption>Recorded First Nations status</caption>
                 <thead><tr><th scope="col">Status</th><th scope="col" id="populations-from"></th><th scope="col" id="populations-to"></th><th scope="col">Change</th></tr></thead>
                 <tbody></tbody>
               </table>
+              <p class="context-insight" id="populations-insight"></p>
               <p class="chart-note">The Australia total also includes status that was unstated or inadequately described.</p>
             </div>
           </div>
+          <a class="story-link story-next" href="#method">Read the data sources and method <span aria-hidden="true">→</span></a>
         </section>
 
         <section class="method" id="method" aria-labelledby="method-title">
@@ -182,7 +204,11 @@
       </div>
       <noscript><p class="error">JavaScript is required to load the data and charts.</p></noscript>
     </main>
-    <footer class="wrap footer"><span>COS30045 · Gr_01</span><span>Nguyen Huyen Minh Nhat and Le Tuan Huy</span></footer>
+    <footer class="wrap footer">
+      <span>COS30045 · Gr_01</span>
+      <span>Nguyen Huyen Minh Nhat and Le Tuan Huy</span>
+      <a href="#top">Back to top</a>
+    </footer>
     <div id="chart-tooltip" class="tooltip" role="tooltip" hidden></div>
     <script src="vendor/d3.v7.min.js"></script>
     <script type="module" src="app.js"></script>

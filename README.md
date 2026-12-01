@@ -1,6 +1,6 @@
 # Hospitalised Road Injuries in Australia
 
-Our COS30045 team project, **Beyond the Total**, explores hospitalised road injuries in Australia from 2011 to 2021. The website asks what differences the national total hides. It compares road users between two years, then links the selected group to its recorded events and ages.
+Our COS30045 team project, **Beyond the Total**, explores hospitalised road injuries in Australia from 2011 to 2021. The story starts with the national trend, compares road users and follows the selected group into its recorded events and ages. Each chart opens with a question and a cue for reading it. Context returns to the comparison years and shows the counts by residence and recorded First Nations status.
 
 ## Run the website
 
@@ -56,7 +56,7 @@ Current checks: 117,919 raw records, 86,140 Traffic records, 11 annual control t
 
 ## AI use and attribution
 
-We used AI assistance to prepare and check the workflow configuration, build the D3 charts, and write the validation checks. Prompt summaries are included in the workflow annotations and source comments. The workflow configuration draws on the supplied Week 4 and Week 6 class examples and a bundled KNIME Excel Reader example.
+We used AI assistance to prepare and check the workflow configuration, build the D3 charts, draft the guided narrative, and write the validation checks. Prompt summaries are included in the workflow annotations and source comments. The workflow configuration draws on the supplied Week 4 and Week 6 class examples and a bundled KNIME Excel Reader example.
 
 The D3 bundle is version 7.9.2, downloaded from [D3's official site](https://d3js.org/getting-started). Its license is included in `web/vendor/D3-LICENSE`.
 
