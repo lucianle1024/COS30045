@@ -1,6 +1,6 @@
-"""Check KNIME exports against the original workbook using Python's standard library.
+"""Check National CSVs against the original workbook using Python's standard library.
 
-AI prompt summary: independently reconcile all three chart datasets with the
+AI prompt summary: independently reconcile all four National extracts with the
 Traffic rows and the published T1 totals, retaining unknown categories and zeros.
 """
 
@@ -9,6 +9,7 @@ from decimal import Decimal
 from pathlib import Path
 from xml.etree import ElementTree as E
 from zipfile import ZipFile
+import argparse
 import csv
 import json
 
@@ -53,12 +54,10 @@ def sheet_rows(archive, name):
             row.clear()
 
 
-def check_export(filename, dimensions, expected):
-    assert (PROCESSED / filename).read_bytes() == (ROOT / "web/data" / filename).read_bytes(), (
-        filename, "The web copy differs from data/processed"
-    )
+def check_csv(path, dimensions, expected):
+    filename = path.name
     actual = {}
-    with (PROCESSED / filename).open(encoding="utf-8-sig", newline="") as source:
+    with path.open(encoding="utf-8-sig", newline="") as source:
         reader = csv.DictReader(source)
         assert reader.fieldnames == dimensions + ["hospitalisations"], reader.fieldnames
         for row in reader:
@@ -69,7 +68,7 @@ def check_export(filename, dimensions, expected):
             actual[key] = value
     assert actual == dict(expected), (
         filename,
-        "Export differs from the raw Traffic data",
+        "Export differs from the verified records",
         "missing keys", list(set(expected) - set(actual))[:3],
         "extra keys", list(set(actual) - set(expected))[:3],
         "wrong values", [(k, actual.get(k), v) for k, v in expected.items() if actual.get(k) != v][:3],
@@ -77,8 +76,23 @@ def check_export(filename, dimensions, expected):
     return len(actual)
 
 
+def check_export(filename, dimensions, expected, knime_output=None):
+    path = PROCESSED / filename
+    assert path.read_bytes() == (ROOT / "web/data" / filename).read_bytes(), (
+        filename, "The web copy differs from data/processed"
+    )
+    if knime_output is not None:
+        check_csv(knime_output / filename, dimensions, expected)
+    return check_csv(path, dimensions, expected)
+
+
 def main():
-    annual, road, demographic = Counter(), Counter(), Counter()
+    parser = argparse.ArgumentParser(description="Reconcile the National workbook and website CSVs.")
+    parser.add_argument("--write-counterparty", action="store_true",
+                        help="Rebuild the National Counterparty export from the raw sheet.")
+    parser.add_argument("--knime-output", type=Path, help="Also reconcile CSVs saved by KNIME in this folder.")
+    args = parser.parse_args()
+    annual, road, demographic, counterparty = Counter(), Counter(), Counter(), Counter()
     seen = set()
     total_rows = traffic_rows = 0
     missing_age = other_sex = 0
@@ -101,6 +115,8 @@ def main():
             annual[(year,)] += count
             road[(year, row["G"])] += count
             demographic[(year, row["G"], row["E"], row["F"])] += count
+            assert row.get("H"), ("Blank Counterparty for Traffic record", key)
+            counterparty[(year, row["G"], row["H"])] += count
             missing_age += count if row["E"] == "Missing" else 0
             other_sex += count if row["F"] not in ["Male", "Female"] else 0
         controls = {}
@@ -109,14 +125,29 @@ def main():
                 controls[(integer(row["A"]),)] = integer(row["B"])
         assert dict(annual) == controls, "Raw Traffic totals do not match the published T1 controls"
 
+    by_road_user = Counter()
+    for (year, road_user, _), count in counterparty.items():
+        by_road_user[(year, road_user)] += count
+    assert by_road_user == road and set(by_road_user) == set(road)
+    event_filename = "counterparty_by_road_user.csv"
+    event_columns = ["year", "road_user", "counterparty"]
+    if args.write_counterparty:
+        with (PROCESSED / event_filename).open("w", encoding="utf-8", newline="") as output:
+            writer = csv.writer(output, lineterminator="\n")
+            writer.writerow(event_columns + ["hospitalisations"])
+            writer.writerows((*key, value) for key, value in sorted(counterparty.items()))
+        (ROOT / "web/data" / event_filename).write_bytes((PROCESSED / event_filename).read_bytes())
+
     output_rows = {
-        "annual_totals.csv": check_export("annual_totals.csv", ["year"], annual),
-        "road_user_by_year.csv": check_export("road_user_by_year.csv", ["year", "road_user"], road),
-        "age_sex_by_road_user.csv": check_export("age_sex_by_road_user.csv", ["year", "road_user", "age_group", "sex"], demographic),
+        "annual_totals.csv": check_export("annual_totals.csv", ["year"], annual, args.knime_output),
+        "road_user_by_year.csv": check_export("road_user_by_year.csv", ["year", "road_user"], road, args.knime_output),
+        "age_sex_by_road_user.csv": check_export("age_sex_by_road_user.csv", ["year", "road_user", "age_group", "sex"], demographic, args.knime_output),
+        event_filename: check_export(event_filename, event_columns, counterparty, args.knime_output),
     }
     report = {
         "status": "PASS", "source_rows": total_rows, "traffic_rows": traffic_rows,
         "duplicate_traffic_keys": 0, "matched_annual_controls": len(controls),
+        "matched_counterparty_road_user_year_totals": len(by_road_user),
         "export_rows": output_rows, "unknown_age_hospitalisations_retained": missing_age,
         "other_or_not_stated_sex_hospitalisations_retained": other_sex,
         "annual_totals": {str(year): count for (year,), count in sorted(annual.items())},

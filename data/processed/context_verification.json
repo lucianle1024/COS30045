@@ -1,0 +1,29 @@
+{
+  "status": "PASS",
+  "workbooks": {
+    "state-and-territory-hospitalisation-injury-publication-2023.xlsx": {
+      "range": "raw!A2:F178",
+      "source_rows": 176,
+      "traffic_rows": 176,
+      "matched_t1_cells": 88,
+      "scope": "Eight residence jurisdictions. The published Australia total includes other or unrecorded residence.",
+      "sha256": "b6883d6369d59809dd9eade2e7fba36e781e839a5f69c3c30cfee8a323be0d04",
+      "matched_published_australia_totals": 11,
+      "export": "jurisdiction_by_year.csv",
+      "export_rows": 88
+    },
+    "First-Nations-hospitalised-injuries-2023.xlsx": {
+      "range": "raw!AG2:AM178",
+      "source_rows": 176,
+      "traffic_rows": 176,
+      "matched_t1_cells": 22,
+      "matched_t5_cells": 88,
+      "scope": "Two stated status groups. Published national totals also include not stated or inadequately described status.",
+      "suppression": "The selected Counterparty block has numeric counts. Other blocks contain n.p. and are left as published.",
+      "sha256": "cf96a553eac9b20f87c5a92a9973ef94fa041281407b38b5504ac3ac73e75de6",
+      "matched_published_australia_totals": 11,
+      "export": "first_nations_by_year.csv",
+      "export_rows": 22
+    }
+  }
+}

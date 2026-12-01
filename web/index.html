@@ -1,127 +1,188 @@
 <!doctype html>
-<!-- AI assistance: structure a three-part data story with labelled controls, source notes and accessible chart alternatives. -->
+<!-- AI assistance: present the data as four questions and give charts labelled controls and tables. -->
 <html lang="en">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="description" content="Explore hospitalised road injuries in Australia from 2011 to 2021, by road user, age and sex." />
-    <title>Who is being hospitalised on Australia's roads?</title>
+    <meta name="description" content="Explore what Australia's national road injury total hides about road users, recorded events and ages." />
+    <title>Beyond the Total | Hospitalised Road Injuries</title>
     <link rel="stylesheet" href="styles.css" />
   </head>
   <body>
-    <a class="skip-link" href="#explore">Skip to the visualisations</a>
+    <a class="skip-link" href="#compare">Skip to the comparison</a>
     <header class="masthead wrap">
       <a class="wordmark" href="#top">ROAD INJURY <span>/ AUSTRALIA</span></a>
       <nav aria-label="Story chapters">
-        <a href="#trend">The trend</a>
-        <a href="#road-users">Road users</a>
-        <a href="#demographics">Age &amp; sex</a>
+        <a href="#overview">Overview</a>
+        <a href="#compare">Compare</a>
+        <a href="#events">Events</a>
+        <a href="#ages">Ages</a>
+        <a href="#context">Context</a>
+        <a href="#method">Method</a>
       </nav>
     </header>
-    <main id="top">
-      <section class="hero wrap" aria-labelledby="page-title">
+    <main id="top" class="wrap">
+      <section class="hero" aria-labelledby="page-title">
         <div>
-          <p class="eyebrow">A national view / 2011-2021</p>
-          <h1 id="page-title">Who is being hospitalised on Australia's roads?</h1>
-          <p class="standfirst">Look beyond the national total. Follow the trend, compare road users, and explore the age and sex profile of each group.</p>
+          <p class="eyebrow">Hospitalised road injuries in Australia, 2011-2021</p>
+          <h1 id="page-title">Beyond the Total</h1>
+          <p class="standfirst">The national number fell from 2019 to 2020, while cyclist hospitalisations rose. Follow the differences between road users, then look at the recorded events and ages within each group.</p>
+          <a class="story-link" href="#compare">Compare road users <span aria-hidden="true">↓</span></a>
         </div>
-        <aside class="headline-number" aria-label="National hospitalisations in 2021">
-          <span class="eyebrow">Australia in 2021</span>
-          <strong id="headline-count">Loading...</strong>
-          <span>hospitalised road injuries</span>
-          <p>The source measure subtracts cases ending in death within 30 days of admission. It does not cover every road-crash injury.</p>
-        </aside>
+        <dl class="headline-numbers" aria-label="Hospitalisations in 2019 and 2020">
+          <div><dt>Australia</dt><dd><strong id="hero-national">…</strong><span id="hero-national-count"></span></dd></div>
+          <div><dt>Pedal cyclists</dt><dd><strong id="hero-cyclist">…</strong><span id="hero-cyclist-count"></span></dd></div>
+        </dl>
       </section>
-      <section id="explore" class="controls-shell" aria-label="Explore the data">
-        <div class="controls wrap">
-          <div class="control">
-            <label for="year">Year</label>
-            <select id="year" disabled><option>Loading...</option></select>
-          </div>
-          <div class="control control-road">
-            <label for="road-user">Road user</label>
-            <select id="road-user" disabled><option>Loading...</option></select>
-          </div>
-          <button id="reset" type="button" disabled>Reset view</button>
-          <p id="selection-status" role="status" aria-live="polite">Loading the verified datasets...</p>
-        </div>
-      </section>
-      <div id="load-error" class="wrap error" role="alert" hidden>
+
+      <div id="load-error" class="error" role="alert" hidden>
         <h2>The data could not be loaded.</h2>
         <p id="error-detail"></p>
         <button type="button" id="reload">Try again</button>
       </div>
-      <div id="story" class="wrap" hidden>
-        <section class="chapter" id="trend" aria-labelledby="trend-title">
-          <div class="chapter-copy">
-            <p class="eyebrow"><span class="chapter-number">01</span> The national picture</p>
-            <h2 id="trend-title">Start with the trend.</h2>
-            <p id="trend-insight"></p>
-            <p class="muted">Choose a point to change the year. Selecting a road user shows that group's trend.</p>
+      <p id="loading" role="status">Loading the National workbook extracts…</p>
+
+      <div id="story" hidden>
+        <section class="chapter" id="overview" aria-labelledby="overview-title">
+          <div class="chapter-heading">
+            <p class="eyebrow">Overview</p>
+            <h2 id="overview-title">How did the national total change?</h2>
+            <p>Annual hospitalisations provide the national context. The highlighted years match the comparison below.</p>
           </div>
           <figure class="chart-frame">
-            <figcaption><span id="trend-caption">Annual hospitalisations</span><span class="unit">Hospitalisations</span></figcaption>
+            <figcaption>Hospitalisations from road crashes, all road users</figcaption>
             <div id="trend-chart" class="chart-host"></div>
-            <p class="chart-note">Reporting breaks: Victoria changed admission rules in 2012; NSW changed its rules in 2017. Changes in these years need careful interpretation.</p>
+            <p class="chart-note">Victoria changed admission rules in 2012 and NSW in 2017. Gaps in the line mark these reporting breaks.</p>
           </figure>
+          <details class="data-disclosure">
+            <summary>View annual counts</summary>
+            <table id="trend-table"><caption>Australia, recorded hospitalisations</caption><thead><tr><th scope="col">Year</th><th scope="col">Hospitalisations</th></tr></thead><tbody></tbody></table>
+          </details>
         </section>
-        <section class="chapter" id="road-users" aria-labelledby="road-title">
-          <div class="chapter-copy">
-            <p class="eyebrow"><span class="chapter-number">02</span> Who makes up the total?</p>
-            <h2 id="road-title">Compare road users.</h2>
-            <p id="road-insight"></p>
-            <p class="muted">Select a bar to follow that group across the story. Select it again to return to all road users.</p>
+
+        <section class="chapter" id="compare" aria-labelledby="compare-title">
+          <div class="chapter-heading">
+            <p class="eyebrow">Compare</p>
+            <h2 id="compare-title">Which groups moved differently?</h2>
+            <p id="compare-insight"></p>
+          </div>
+          <div class="controls" aria-label="Comparison years">
+            <label for="from-year">Earlier year<select id="from-year"></select></label>
+            <label for="to-year">Later year<select id="to-year"></select></label>
+            <p id="reporting-break" class="comparison-warning" role="status" hidden></p>
           </div>
           <figure class="chart-frame">
-            <figcaption><span id="road-caption"></span><span class="unit">Hospitalisations</span></figcaption>
-            <div id="road-chart" class="chart-host"></div>
-            <p class="chart-note">All 12 source road-user categories are retained, including other or unknown categories.</p>
-          </figure>
-        </section>
-        <section class="chapter" id="demographics" aria-labelledby="age-title">
-          <div class="chapter-copy">
-            <p class="eyebrow"><span class="chapter-number">03</span> A closer look</p>
-            <h2 id="age-title">Explore age and sex.</h2>
-            <p id="age-insight"></p>
-            <p class="muted">Age groups have different widths. Larger counts do not establish a higher individual risk.</p>
-          </div>
-          <figure class="chart-frame">
-            <figcaption><span id="age-caption"></span><span class="unit">Hospitalisations</span></figcaption>
-            <ul class="legend" aria-label="Sex categories">
-              <li><i class="swatch male" aria-hidden="true"></i>Male</li>
-              <li><i class="swatch female" aria-hidden="true"></i>Female</li>
-              <li><i class="swatch other" aria-hidden="true"></i>Other / not stated</li>
+            <figcaption id="compare-caption"></figcaption>
+            <ul class="legend" aria-label="Years">
+              <li><i class="swatch circle" aria-hidden="true"></i><span id="from-label"></span></li>
+              <li><i class="swatch diamond" aria-hidden="true"></i><span id="to-label"></span></li>
             </ul>
-            <div id="age-chart" class="chart-host"></div>
-            <p class="chart-note">The source combines “intersex or indeterminate or missing” into one sex category, labelled Other / not stated here. Unknown age is retained.</p>
+            <div id="comparison-chart" class="chart-host"></div>
+            <p class="chart-note">Select a road user to highlight the same group in Events and Ages. The right column shows the change in hospitalisations.</p>
           </figure>
+          <details class="data-disclosure">
+            <summary>View comparison counts and changes</summary>
+            <div class="table-scroll">
+              <table id="comparison-table">
+                <caption>Hospitalisations by road user</caption>
+                <thead><tr><th scope="col">Road user</th><th id="table-from" scope="col"></th><th id="table-to" scope="col"></th><th scope="col">Change</th><th scope="col">Change (%)</th></tr></thead>
+                <tbody></tbody>
+              </table>
+            </div>
+          </details>
         </section>
-        <details class="data-disclosure">
-          <summary>View the selected data as a table</summary>
-          <div class="table-scroll">
-            <table id="selected-data">
-              <caption id="table-caption"></caption>
-              <thead><tr><th scope="col">Age group</th><th scope="col">Male</th><th scope="col">Female</th><th scope="col">Other / not stated</th><th scope="col">Total</th></tr></thead>
-              <tbody></tbody>
-              <tfoot></tfoot>
-            </table>
+
+        <section class="profile-controls" id="profile-controls" aria-label="Events and ages filters">
+          <div class="controls">
+            <label for="detail-year">Profile year<select id="detail-year"></select></label>
+            <label for="road-user">Road user<select id="road-user"></select></label>
+            <button id="reset" type="button">Reset view</button>
           </div>
-        </details>
-        <section class="method" aria-labelledby="method-title">
-          <div>
-            <p class="eyebrow">Read the numbers carefully</p>
-            <h2 id="method-title">What these figures can tell us.</h2>
+          <p id="selection-status" role="status" aria-live="polite"></p>
+        </section>
+
+        <section class="chapter" id="events" aria-labelledby="events-title">
+          <div class="chapter-heading">
+            <p class="eyebrow">Events</p>
+            <h2 id="events-title">Which counterparty was recorded?</h2>
+            <p id="event-insight"></p>
           </div>
+          <figure class="chart-frame">
+            <figcaption id="event-caption"></figcaption>
+            <ul id="event-legend" class="legend" aria-label="Share colour scale"></ul>
+            <div class="matrix-scroll" role="region" aria-label="Counterparty matrix, scroll to see more columns" tabindex="0">
+              <table id="event-matrix" class="matrix"><thead></thead><tbody></tbody></table>
+            </div>
+            <p class="chart-note">Each row uses that road user's total hospitalisations as its denominator. The recorded counterparty gives context about the event. It does not establish fault.</p>
+          </figure>
+          <details class="data-disclosure">
+            <summary>View exact event counts for the selected group</summary>
+            <table id="event-table"><caption></caption><thead><tr><th scope="col">Recorded counterparty</th><th scope="col">Hospitalisations</th><th scope="col">Share</th></tr></thead><tbody></tbody></table>
+          </details>
+        </section>
+
+        <section class="chapter" id="ages" aria-labelledby="ages-title">
+          <div class="chapter-heading">
+            <p class="eyebrow">Ages</p>
+            <h2 id="ages-title">How does age composition differ?</h2>
+            <p id="age-insight"></p>
+          </div>
+          <div class="controls">
+            <label for="age-metric">Colour by<select id="age-metric"><option value="share">Share within road user</option><option value="count">Hospitalisation count</option></select></label>
+          </div>
+          <figure class="chart-frame">
+            <figcaption id="age-caption"></figcaption>
+            <ul id="age-legend" class="legend" aria-label="Age colour scale"></ul>
+            <div class="matrix-scroll" role="region" aria-label="Age heatmap, scroll to see more columns" tabindex="0">
+              <table id="age-matrix" class="matrix"><thead></thead><tbody></tbody></table>
+            </div>
+            <p class="chart-note">Age bands have different widths. Counts include all recorded sex categories and keep Unknown age in the denominator.</p>
+          </figure>
+          <details class="data-disclosure">
+            <summary>View exact age counts for the selected group</summary>
+            <table id="age-table"><caption></caption><thead><tr><th scope="col">Age band</th><th scope="col">Hospitalisations</th><th scope="col">Share</th></tr></thead><tbody></tbody></table>
+          </details>
+        </section>
+
+        <section class="chapter" id="context" aria-labelledby="context-title">
+          <div class="chapter-heading">
+            <p class="eyebrow">Context</p>
+            <h2 id="context-title">How did other groups change?</h2>
+            <p id="context-years" role="status">Loading the residence and First Nations tables…</p>
+          </div>
+          <p id="context-break" class="comparison-warning" hidden></p>
+          <div id="context-tables" class="context-grid" hidden>
+            <div>
+              <table id="jurisdictions">
+                <caption>State and territory of residence</caption>
+                <thead><tr><th scope="col">Jurisdiction</th><th scope="col" id="jurisdictions-from"></th><th scope="col" id="jurisdictions-to"></th><th scope="col">Change</th></tr></thead>
+                <tbody></tbody>
+              </table>
+              <p class="chart-note">The Australia total also includes other or unrecorded residence.</p>
+            </div>
+            <div>
+              <table id="populations">
+                <caption>Recorded First Nations status</caption>
+                <thead><tr><th scope="col">Status</th><th scope="col" id="populations-from"></th><th scope="col" id="populations-to"></th><th scope="col">Change</th></tr></thead>
+                <tbody></tbody>
+              </table>
+              <p class="chart-note">The Australia total also includes status that was unstated or inadequately described.</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="method" id="method" aria-labelledby="method-title">
+          <div><p class="eyebrow">Source and method</p><h2 id="method-title">What the counts measure</h2></div>
           <div>
-            <p>These are hospitalisation counts, not unique people, population-adjusted rates, or a measure of how dangerous a mode of transport is. Exposure, population size and reporting practices can affect comparisons.</p>
-            <p>The original workbook contains six cause categories. This story uses only <strong>Traffic</strong> and sums the <strong>Hospitalisations</strong> field. The raw rows are aggregated records, so counting rows would give the wrong result.</p>
-            <p>Source: <a href="https://www.bitre.gov.au/publications/ongoing/hospitalised-injury">BITRE Hospitalised Injury Data</a>, September 2023 publication, using AIHW National Hospital Morbidity Database data. The source dictionary describes definitions, exclusions and the 2012 and 2017 reporting changes.</p>
+            <p>The four charts use the National workbook from the September 2023 release. We filter the raw sheet to <strong>Traffic</strong> and sum <strong>Hospitalisations</strong>. The source subtracts recorded cases ending in death within 30 days of admission.</p>
+            <p>Context uses the State and Territory and First Nations workbooks. The counts describe recorded hospitalisations. Estimating rates would require a suitable population or exposure denominator.</p>
+            <p><a href="https://www.bitre.gov.au/resource/road-safety/hospitalised-injury">BITRE Hospitalised Injury Data and Data Dictionary</a></p>
           </div>
         </section>
       </div>
-      <noscript><p class="wrap error">JavaScript is required to load the interactive visualisations.</p></noscript>
+      <noscript><p class="error">JavaScript is required to load the data and charts.</p></noscript>
     </main>
-    <footer class="wrap footer"><span>COS30045 / Individual project</span><span>Nguyen Huyen Minh Nhat</span></footer>
+    <footer class="wrap footer"><span>COS30045 · Gr_01</span><span>Nguyen Huyen Minh Nhat and Le Tuan Huy</span></footer>
     <div id="chart-tooltip" class="tooltip" role="tooltip" hidden></div>
     <script src="vendor/d3.v7.min.js"></script>
     <script type="module" src="app.js"></script>

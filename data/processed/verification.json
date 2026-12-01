@@ -4,10 +4,12 @@
   "traffic_rows": 86140,
   "duplicate_traffic_keys": 0,
   "matched_annual_controls": 11,
+  "matched_counterparty_road_user_year_totals": 132,
   "export_rows": {
     "annual_totals.csv": 11,
     "road_user_by_year.csv": 132,
-    "age_sex_by_road_user.csv": 1683
+    "age_sex_by_road_user.csv": 1683,
+    "counterparty_by_road_user.csv": 996
   },
   "unknown_age_hospitalisations_retained": 1,
   "other_or_not_stated_sex_hospitalisations_retained": 15,
