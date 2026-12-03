@@ -14,6 +14,16 @@ Open http://localhost:8000/. If the Python launcher is unavailable, try `python`
 
 D3 is included locally, so the website does not need a CDN. Open the page through an HTTP server so the CSV files can load.
 
+## Publish on GitHub Pages
+
+The deployment workflow serves the files in `web/`, including the local D3 bundle and six CSVs.
+
+1. Open repository **Settings > Pages** and set **Source** to **GitHub Actions**.
+2. In **Actions**, open **Deploy COS30045 website**, select **Run workflow**, and use `main`.
+3. Open the URL shown by the successful `github-pages` deployment. Verify the four charts, the Context tables and the shared road-user selection.
+
+Later pushes that change `web/` on `main` run the same workflow. The default project URL is `https://lucianle1024.github.io/COS30045/`.
+
 ## Use the KNIME workflow
 
 Import `knime/Gr_01_StandUp3.knwf` into KNIME Analytics Platform 5.12.0. The saved workflow contains the three original workbooks and six CSV outputs. To reproduce the data, open it, choose Reset all and Execute all, and inspect the CSVs under the workflow's `data/processed` folder.
