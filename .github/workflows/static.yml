@@ -29,8 +29,6 @@ jobs:
       - name: Check out the repository
         uses: actions/checkout@v6
         with:
-          # Upload the web directory
-          path: 'web'
           persist-credentials: false
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
